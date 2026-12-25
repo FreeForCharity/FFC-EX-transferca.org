@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
   // the GitHub Pages project URL. Switch to https://transferca.org at DNS cutover.
   url: 'https://freeforcharity.github.io',
   twitterHandle: '@Transfercaorg',
-  contactEmail: '',
+  contactEmail: 'info@transferca.org',
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'California Transfer Support Network'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
@@ -235,7 +235,7 @@ export const siteConfig: SiteConfig = {
 
   // Footer-standard fields still awaiting the charity; each renders a visible
   // 'awaiting information' placeholder until it is filled in.
-  pending: ['email', 'phone', 'address', 'guidestar', 'team'],
+  pending: ['phone', 'address', 'guidestar', 'team'],
 }
 
 function configuredBasePath(): string {
