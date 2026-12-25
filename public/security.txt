@@ -13,9 +13,7 @@
 # an address no host serves. scripts/check-drift.mjs reads the same signal and
 # fails if these lines and public/CNAME get out of step.
 
-# No Contact line yet: the charity has not supplied a contact email (it is
-# listed in siteConfig.pending). Add `Contact: mailto:<address>` once it does;
-# never another organization's address.
+Contact: mailto:info@transferca.org
 
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
