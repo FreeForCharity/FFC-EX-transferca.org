@@ -69,8 +69,12 @@ describe('sitemap.ts', () => {
   it('discovers the pages that are actually on disk', () => {
     const onDisk = fs
       .readdirSync(PUBLIC_DIR, { withFileTypes: true })
-      .filter((e) => e.isDirectory() && !/^[._]/.test(e.name))
-      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
+      .filter((e) => e.isDirectory() && !/^(?:[._]|search$)/.test(e.name))
+      .map((e) => path.join(PUBLIC_DIR, e.name, 'index.html'))
+      .filter((f) => fs.existsSync(f))
+      .filter(
+        (f) => !fs.readFileSync(f, 'utf8').includes('<title>This page has moved</title>')
+      ).length
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
     const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length

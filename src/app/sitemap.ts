@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -32,7 +32,8 @@ export const PUBLIC_DIR = join(process.cwd(), 'public')
 // is the capture's own asset tree; anything dot- or underscore-prefixed is
 // tooling. Excluding them by name keeps a stray `index.html` in an asset folder
 // out of the sitemap.
-const NOT_A_PAGE_DIR = /^[._]/
+const FORWARD = '<title>This page has moved</title>'
+const NOT_A_PAGE_DIR = /^(?:[._]|search$)/
 
 /**
  * Every directory under public/ that owns an index.html, expressed as the URL
@@ -54,7 +55,12 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
 
   const out: string[] = []
   for (const entry of entries) {
-    if (entry.isFile() && entry.name === 'index.html') {
+    // Pages that only forward an old address are not pages of their own.
+    if (
+      entry.isFile() &&
+      entry.name === 'index.html' &&
+      !readFileSync(join(dir, entry.name), 'utf8').includes(FORWARD)
+    ) {
       out.push(prefix === '' ? '/' : prefix)
     }
     if (entry.isDirectory()) {
