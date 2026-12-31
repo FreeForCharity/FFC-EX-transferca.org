@@ -201,9 +201,9 @@ export const siteConfig: SiteConfig = {
     'The California Transfer Support Network (CTSN) is a nonprofit organization that provides community college transfer support services to students in California.',
   shortDescription:
     'The California Transfer Support Network (CTSN) is a nonprofit organization that provides community college transfer support services to students in California.',
-  // No custom domain yet (public/CNAME absent), so the site is served from
-  // the GitHub Pages project URL. Switch to https://transferca.org at DNS cutover.
-  url: 'https://freeforcharity.github.io',
+  // The custom domain in public/CNAME. deploy.yml builds with an empty base
+  // path while that file exists, so the two move together.
+  url: 'https://transferca.org',
   twitterHandle: '@Transfercaorg',
   contactEmail: 'info@transferca.org',
   keywords: ['nonprofit', 'charity', 'donate', 'volunteer', 'California Transfer Support Network'],
